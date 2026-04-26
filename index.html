@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Vape N Juice - Premium Vapes & E-Juices</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #e0e0e0;
+            background: #0f0f23;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 15, 35, 0.98);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 0.8rem 0;
+            box-shadow: 0 2px 30px rgba(255, 107, 53, 0.2);
+            border-bottom: 1px solid rgba(255, 107, 53, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #ff6b35;
+            text-shadow: 0 0 20px rgba(255, 107, 53, 0.5);
+            white-space: nowrap;
+        }
+        .nav-logo i { margin-right: 6px; font-size: 1.4rem; }
+        .nav-logo span { font-size: 1.1rem; }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+        .nav-menu a {
+            text-decoration: none;
+            color: #e0e0e0;
+            font-weight: 500;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+        .nav-menu a:hover { color: #ff6b35; }
+        
+        /* Mobile cart link inside dropdown - uniquely styled */
+        .mobile-cart-link {
+            display: none; /* hidden by default on desktop */
+            text-decoration: none;
+            color: #e0e0e0;
+            font-weight: 500;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+            align-items: center;
+            gap: 10px;
+        }
+        .mobile-cart-link i {
+            font-size: 1.1rem;
+            color: #ff6b35;
+        }
+        .mobile-cart-link:hover { color: #ff6b35; }
+
+        .nav-icons {
+            display: flex;
+            gap: 1rem;
+            font-size: 1.2rem;
+            align-items: center;
+        }
+        .nav-icons i { cursor: pointer; transition: color 0.3s; }
+        .nav-icons i:hover { color: #ff6b35; }
+
+        /* Search System */
+        .search-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        
+        .search-input {
+            position: fixed;
+            top: 70px;
+            left: 0;
+            right: 0;
+            width: 100%;
+            background: #1a1a3a;
+            border: none;
+            border-bottom: 2px solid #ff6b35;
+            padding: 14px 50px 14px 20px;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            outline: none;
+            transform: translateY(-120%);
+            transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            z-index: 1001;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+            background: rgba(26, 26, 58, 0.98);
+        }
+        
+        .search-input.active {
+            transform: translateY(0);
+        }
+        
+        .search-input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .search-clear {
+            position: fixed;
+            top: 70px;
+            right: 20px;
+            transform: translateY(-50%);
+            color: #ff6b35;
+            cursor: pointer;
+            font-size: 1.2rem;
+            z-index: 1002;
+            opacity: 0;
+            transition: opacity 0.2s;
+            pointer-events: none;
+            background: #1a1a3a;
+            padding: 10px;
+            border-radius: 50%;
+        }
+        
+        .search-clear.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        
+        .search-results-dropdown {
+            position: fixed;
+            top: 120px;
+            left: 10px;
+            right: 10px;
+            width: auto;
+            background: rgba(20, 20, 45, 0.98);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+            max-height: 65vh;
+            overflow-y: auto;
+            z-index: 1001;
+            display: none;
+            flex-direction: column;
+        }
+        
+        .search-results-dropdown.show {
+            display: flex;
+        }
+        
+        .search-result-item {
+            padding: 12px 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-bottom: 1px solid rgba(255, 107, 53, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .search-result-item:hover, .search-result-item:active {
+            background: rgba(255, 107, 53, 0.25);
+            padding-left: 22px;
+        }
+        
+        .search-result-img {
+            width: 45px;
+            height: 45px;
+            object-fit: contain;
+            background: #0f0f23;
+            border-radius: 12px;
+            padding: 6px;
+        }
+        
+        .search-result-info {
+            flex: 1;
+        }
+        
+        .search-result-name {
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        
+        .search-result-cat {
+            font-size: 0.7rem;
+            color: #ff6b35;
+        }
+        
+        .no-result-msg {
+            padding: 25px 20px;
+            text-align: center;
+            color: #ffaa88;
+            font-size: 0.95rem;
+        }
+        .no-result-msg i { font-size: 2rem; margin-bottom: 10px; display: block; color: #ff6b35; }
+
+        .cart-icon { position: relative; cursor: pointer; }
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -12px;
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.65rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .hamburger {
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            z-index: 1002;
+        }
+        .hamburger span {
+            width: 24px;
+            height: 2px;
+            background: #e0e0e0;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #1a1a3a 0%, #0f0f23 100%);
+            padding-top: 70px;
+        }
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+        .hero-content h1 { font-size: 2.5rem; background: linear-gradient(135deg, #ff6b35, #f7931e); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 1rem; }
+        .hero-content p { font-size: 1rem; margin-bottom: 1.5rem; }
+        .btn { padding: 10px 24px; border-radius: 50px; font-weight: 600; display: inline-block; transition: all 0.3s; cursor: pointer; text-decoration: none; border: none; font-family: inherit; }
+        .btn-primary { background: linear-gradient(135deg, #ff6b35, #f7931e); color: white; box-shadow: 0 5px 15px rgba(255, 107, 53, 0.4); }
+        .btn-secondary { background: transparent; color: #e0e0e0; border: 2px solid rgba(255, 107, 53, 0.5); }
+        .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .vape-float { text-align: center; font-size: 5rem; color: #ff6b35; animation: float 3s ease-in-out infinite; }
+        @keyframes float { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-15px);} }
+
+        .section-title { text-align: center; font-size: 2rem; margin-bottom: 2rem; background: linear-gradient(135deg, #ff6b35, #f7931e); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .products { padding: 60px 0; }
+        .category-tabs { display: flex; justify-content: center; gap: 0.8rem; margin-bottom: 2rem; flex-wrap: wrap; }
+        .category-btn { padding: 8px 20px; background: rgba(255, 107, 53, 0.1); border: 1px solid rgba(255, 107, 53, 0.3); border-radius: 30px; color: #e0e0e0; cursor: pointer; transition: all 0.3s; font-size: 0.85rem; }
+        .category-btn.active, .category-btn:hover { background: linear-gradient(135deg, #ff6b35, #f7931e); border-color: transparent; color: white; }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        /* FIXED PRODUCT CARD STYLES - Add to Cart Button ke text ke NICHE */
+        .product-card {
+            background: rgba(26, 26, 58, 0.8);
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            scroll-margin-top: 90px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 107, 53, 0.5);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.2);
+        }
+        
+        .product-card.highlight {
+            animation: glowPulse 0.8s ease-in-out 3;
+            border-color: #ff6b35;
+            box-shadow: 0 0 25px rgba(255, 107, 53, 0.7);
+        }
+        
+        @keyframes glowPulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 107, 53, 0.7); border-color: #ff6b35; }
+            70% { box-shadow: 0 0 0 12px rgba(255, 107, 53, 0); border-color: #ffaa55; }
+            100% { box-shadow: 0 0 0 0 rgba(255, 107, 53, 0); border-color: #ff6b35; }
+        }
+        
+        .product-image {
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #1a1a3a;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 16px;
+            transition: transform 0.3s ease;
+        }
+        
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+        
+        .product-info {
+            padding: 1rem 1rem 0.5rem 1rem;
+            flex: 1;
+        }
+        
+        .product-info h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            color: #ffffff;
+        }
+        
+        .product-category {
+            font-size: 0.7rem;
+            color: #ff6b35;
+            margin-bottom: 0.5rem;
+        }
+        
+        .price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #ff6b35;
+            margin-top: 0.5rem;
+        }
+        
+        .add-to-cart-btn {
+            width: calc(100% - 2rem);
+            margin: 0.5rem 1rem 1rem 1rem;
+            padding: 12px;
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            border: none;
+            border-radius: 30px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+        }
+        
+        .add-to-cart-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.4);
+        }
+        
+        .add-to-cart-btn:active {
+            transform: scale(0.98);
+        }
+
+        .about, .contact { padding: 60px 0; background: linear-gradient(135deg, #1a1a3a 0%, #0f0f23 100%); }
+        .about-content, .contact-content { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; }
+        .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+        .stat { text-align: center; padding: 1.2rem; background: rgba(255, 107, 53, 0.1); border-radius: 16px; }
+        .stat h3 { font-size: 1.5rem; color: #ff6b35; }
+        .contact-item { display: flex; align-items: center; gap: 1rem; padding: 1rem; background: rgba(26, 26, 58, 0.6); border-radius: 15px; margin-bottom: 1rem; }
+        .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+        .contact-form input, .contact-form textarea { padding: 12px; background: rgba(26, 26, 58, 0.8); border: 1px solid rgba(255, 107, 53, 0.3); border-radius: 12px; color: #e0e0e0; font-family: inherit; }
+
+        .cart-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); backdrop-filter: blur(10px); z-index: 2000; display: flex; align-items: center; justify-content: center; visibility: hidden; opacity: 0; transition: all 0.2s; }
+        .cart-modal.active { visibility: visible; opacity: 1; }
+        .cart-content { background: #1a1a3a; border-radius: 24px; max-width: 500px; width: 90%; max-height: 80vh; overflow-y: auto; margin: 20px; }
+        .cart-header { padding: 1.2rem; border-bottom: 1px solid rgba(255, 107, 53, 0.3); display: flex; justify-content: space-between; align-items: center; }
+        .close-cart { font-size: 2rem; cursor: pointer; color: #ff6b35; }
+        .cart-items { padding: 1.2rem; min-height: 150px; }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid rgba(255,107,53,0.2); }
+        .cart-total { padding: 1.2rem; border-top: 1px solid rgba(255, 107, 53, 0.3); text-align: right; }
+        .checkout-btn { margin: 0 1.2rem 1.2rem auto; display: block; width: calc(100% - 2.4rem); }
+        .toast { position: fixed; bottom: 20px; left: 20px; right: 20px; background: #1e2a3a; border-left: 4px solid #ff6b35; padding: 12px 16px; border-radius: 12px; color: white; z-index: 3000; transform: translateY(100px); transition: transform 0.3s; text-align: center; }
+        .toast.show { transform: translateY(0); }
+        
+        .btn.loading { opacity: 0.7; cursor: wait; pointer-events: none; }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                position: fixed;
+                top: 65px;
+                left: 0;
+                right: 0;
+                background: rgba(15, 15, 35, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 20px;
+                gap: 1rem;
+                text-align: center;
+                border-bottom: 1px solid #ff6b35;
+                z-index: 999;
+            }
+            .nav-menu.active { display: flex; }
+            /* Show mobile cart link inside dropdown menu */
+            .mobile-cart-link {
+                display: flex !important;
+                justify-content: center;
+                padding: 8px 0;
+                width: 100%;
+                background: rgba(255, 107, 53, 0.15);
+                border-radius: 40px;
+                margin-top: 4px;
+                font-weight: 600;
+            }
+            .mobile-cart-link i {
+                font-size: 1.2rem;
+            }
+            .mobile-cart-link span {
+                margin-left: 5px;
+            }
+            .hero-content { grid-template-columns: 1fr; text-align: center; gap: 1rem; }
+            .hero-content h1 { font-size: 2rem; }
+            .vape-float { font-size: 4rem; }
+            .about-content, .contact-content { grid-template-columns: 1fr; text-align: center; }
+            .stats { grid-template-columns: 1fr; }
+            .search-input { top: 65px; padding: 12px 45px 12px 18px; }
+            .search-clear { top: 65px; right: 16px; }
+            .search-results-dropdown { top: 115px; left: 12px; right: 12px; max-height: 60vh; }
+            .nav-logo span { font-size: 0.9rem; }
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 1rem;
+            }
+        }
+        @media (min-width: 769px) {
+            .search-input {
+                position: absolute;
+                top: 50%;
+                transform: translateY(-50%) scaleX(0);
+                transform-origin: right;
+                width: 260px;
+                left: auto;
+                right: 40px;
+                background: rgba(26, 26, 58, 0.95);
+                border: 1px solid rgba(255, 107, 53, 0.6);
+                border-radius: 50px;
+                padding: 8px 40px 8px 20px;
+                transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+                box-shadow: 0 0 15px rgba(255, 107, 53, 0.2);
+            }
+            .search-input.active { transform: translateY(-50%) scaleX(1); }
+            .search-clear {
+                position: absolute;
+                top: 50%;
+                right: 50px;
+                transform: translateY(-50%);
+                background: transparent;
+                padding: 0;
+            }
+            .search-results-dropdown {
+                position: absolute;
+                top: 55px;
+                right: 0;
+                left: auto;
+                width: 320px;
+                max-height: 400px;
+            }
+            .hamburger { display: none; }
+        }
+    </style>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo"><i class="fas fa-smoking"></i><a href="#" style="text-decoration:none; color:inherit;"><span>Vape N Juice</span></a></div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <!-- Mobile Cart Link Added Inside Menu -->
+                <li class="mobile-cart-link" id="mobileCartBtn"><i class="fas fa-shopping-cart"></i> <span>Cart (<span id="mobileCartCount">0</span>)</span></li>
+            </ul>
+            <div class="nav-icons">
+                <div class="search-wrapper" id="searchWrapper">
+                    <i class="fas fa-search" id="searchIcon"></i>
+                    <input type="text" id="searchInput" class="search-input" placeholder="Search products...">
+                    <i class="fas fa-times-circle search-clear" id="searchClear"></i>
+                    <div id="searchResultsDropdown" class="search-results-dropdown"></div>
+                </div>
+                <i class="fas fa-shopping-cart cart-icon"></i>
+            </div>
+            <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero"><div class="hero-content"><div><h1>Premium Vapes & E-Juices</h1><p>Discover the ultimate vaping experience</p><div class="hero-buttons"><a href="#products" class="btn btn-primary">Shop Now</a><a href="#about" class="btn btn-secondary">Learn More</a></div></div><div class="vape-float"><i class="fas fa-vial"></i></div></div></section>
+
+    <section id="products" class="products"><div class="container"><h2 class="section-title">Our Products</h2><div class="category-tabs"><button class="category-btn active" data-category="all">All Products</button><button class="category-btn" data-category="device">Devices</button><button class="category-btn" data-category="ejuice">E-Juices</button></div><div class="products-grid" id="productsGrid"></div></div></section>
+
+    <section id="about" class="about"><div class="container"><div class="about-content"><div class="about-text"><h2>Why Choose Vape N Juice?</h2><ul style="list-style:none;"><li style="margin-bottom:10px;"><i class="fas fa-check-circle" style="color:#ff6b35; margin-right:10px;"></i> Premium Quality Products</li><li style="margin-bottom:10px;"><i class="fas fa-check-circle" style="color:#ff6b35; margin-right:10px;"></i> Fast & Free Shipping</li><li style="margin-bottom:10px;"><i class="fas fa-check-circle" style="color:#ff6b35; margin-right:10px;"></i> 30-Day Money Back Guarantee</li><li style="margin-bottom:10px;"><i class="fas fa-check-circle" style="color:#ff6b35; margin-right:10px;"></i> 24/7 Expert Support</li></ul><a href="#contact" class="btn btn-primary">Contact Us</a></div><div class="stats"><div class="stat"><h3>10K+</h3><p>Happy Customers</p></div><div class="stat"><h3>50+</h3><p>Products</p></div><div class="stat"><h3>99%</h3><p>Satisfaction</p></div></div></div></div></section>
+
+    <section id="contact" class="contact"><div class="container"><h2 class="section-title">Contact Us</h2><div class="contact-content"><div class="contact-info"><div class="contact-item"><i class="fas fa-map-marker-alt"></i><div><h4>Visit Us</h4><p>123 Vape Street, Vapor City</p></div></div><div class="contact-item"><i class="fas fa-phone"></i><div><h4>Call Us</h4><p>+1 (555) 123-VAPE</p></div></div><div class="contact-item"><i class="fas fa-envelope"></i><div><h4>Email</h4><p>hello@vapenjuice.com</p></div></div></div><form id="contactForm" class="contact-form"><input type="text" id="user_name" placeholder="Your Name" required><input type="email" id="user_email" placeholder="Your Email" required><textarea id="user_message" placeholder="Your Message" rows="4" required></textarea><button type="submit" class="btn btn-primary">Send Message</button><div id="formStatus"></div></form></div></div></section>
+
+    <div class="cart-modal" id="cartModal"><div class="cart-content"><div class="cart-header"><h3>Shopping Cart</h3><span class="close-cart">&times;</span></div><div class="cart-items" id="cartItems"><p>Your cart is empty</p></div><div class="cart-total"><h4>Total: $<span id="cartTotal">0.00</span></h4></div><div class="checkout-email-group" style="padding: 0 1.2rem 0.8rem 1.2rem;"><input type="email" id="checkoutEmail" placeholder="Your email for order confirmation" style="width:100%; padding:10px 14px; background:#0f0f23; border:1px solid #ff6b35; border-radius:30px; color:white; outline:none;" required></div><button class="btn btn-primary checkout-btn" id="checkoutBtn">Place Order & Get Email</button></div></div>
+    <div class="toast" id="toast"><i class="fas fa-check-circle"></i> <span id="toastMsg"></span></div>
+
+    <script>
+        // ==================== EMAILJS CONFIGURATION ====================
+        const EMAILJS_CONFIG = {
+            PUBLIC_KEY: "aYM07NoETlV11Uisd",
+            SERVICE_ID: "service_1pwg7gi",  
+            TEMPLATE_ID: "template_9l9bumh"
+        };
+
+        (function() {
+            emailjs.init({ publicKey: EMAILJS_CONFIG.PUBLIC_KEY });
+        })();
+
+        function generateRandomOrderId() { return `VJ-${Math.floor(100000 + Math.random() * 900000)}`; }
+
+        const products = [
+            { id: 1, name: "Caliburn A2 Pod System", category: "device", price: 34.99, image: "Caliburn-A2.jpeg", brand: "Uwell", type: "Pod System" },
+            { id: 2, name: "Caliburn G3 Pro", category: "device", price: 49.99, image: "caliburn-g3-pro.jpeg", brand: "Uwell", type: "Pod System" },
+            { id: 3, name: "Caliburn G4 Pro", category: "device", price: 54.99, image: "caliburn-g4-pro.jpeg", brand: "Uwell", type: "Pod System" },
+            { id: 4, name: "Caliburn G5 Koko", category: "device", price: 44.99, image: "caliburn-g5-koko.jpeg", brand: "Uwell", type: "Pod System" },
+            { id: 5, name: "Uwell GK3", category: "device", price: 39.99, image: "uwell-GK3.jpeg", brand: "Uwell", type: "Pod System" },
+            { id: 6, name: "Nelim Pro", category: "device", price: 59.99, image: "nelim-pro.jpeg", brand: "Nexlim", type: "Pod System" },
+            { id: 7, name: "Oxva Oneo", category: "device", price: 42.99, image: "oxva-oneo.webp", brand: "Oxva", type: "Pod System" },
+            { id: 8, name: "Oxva Vprime", category: "device", price: 64.99, image: "oxva-vprime.jpeg", brand: "Oxva", type: "Pod Mod" },
+            { id: 9, name: "Xlim Pro 3", category: "device", price: 47.99, image: "xlim-pro-3.jpeg", brand: "Oxva", type: "Pod System" },
+            { id: 10, name: "Sonder Q", category: "device", price: 29.99, image: "sonder-Q.jpeg", brand: "Geekvape", type: "Pod System" },
+            { id: 11, name: "Vaporesso Xros Pro", category: "device", price: 52.99, image: "vaporesso-xros-pro-black.webp", brand: "Vaporesso", type: "Pod System" },
+            { id: 12, name: "Xros Nano 4", category: "device", price: 48.99, image: "xros-nano-4.webp", brand: "Vaporesso", type: "Pod System" },
+            { id: 13, name: "Xros Nano 5", category: "device", price: 51.99, image: "xros-nano-5.jpeg", brand: "Vaporesso", type: "Pod System" },
+            { id: 14, name: "Xros Pro 2", category: "device", price: 56.99, image: "xros-pro-2.jpeg", brand: "Vaporesso", type: "Pod System" },
+            { id: 15, name: "Veiik Airo Coupe", category: "device", price: 38.99, image: "veiik-airo-coupe.jpeg", brand: "Veiik", type: "Pod System" },
+            { id: 16, name: "Argus Z2", category: "device", price: 41.99, image: "argus-z2.jpeg", brand: "Voopoo", type: "Pod System" },
+            { id: 17, name: "Voopoo Argus A", category: "device", price: 44.99, image: "voopoo-argus-a.webp", brand: "Voopoo", type: "Pod System" },
+            { id: 18, name: "Voopoo Argus G2", category: "device", price: 46.99, image: "voopoo-argus-g2.jpeg", brand: "Voopoo", type: "Pod System" },
+            { id: 19, name: "Voopoo Vmate Pro", category: "device", price: 43.99, image: "voopoo-vmate.jpeg", brand: "Voopoo", type: "Pod System" },
+            { id: 20, name: "Caliburn G3 Light", category: "device", price: 39.99, image: "all-g3-light.webp", brand: "Uwell", type: "Pod System" },
+            { id: 21, name: "Passionfruit Kiwi Super Cool", category: "ejuice", price: 19.99, image: "passionfruite-kiwi.jpeg", flavor: "Passionfruit Kiwi", mg: "35/50mg", brand: "TOYO" },
+            { id: 22, name: "Cuban Cluster Dry Tobacco", category: "ejuice", price: 21.99, image: "dry-tobacco.jpeg", flavor: "Dry Tobacco", mg: "50mg", brand: "Cuban Cluster" },
+            { id: 23, name: "Watermelon Burst Super Cool", category: "ejuice", price: 19.99, image: "burst-watermellon.jpeg", flavor: "Watermelon Burst", mg: "35/50mg", brand: "TOYO" },
+            { id: 24, name: "Pineapple Ice Super Cool", category: "ejuice", price: 19.99, image: "pineapple-ice.jpeg", flavor: "Pineapple Ice", mg: "35/50mg", brand: "TOYO" },
+            { id: 25, name: "Pineapple Jam Super Cool", category: "ejuice", price: 19.99, image: "pineapple-jam.jpeg", flavor: "Pineapple Jam", mg: "50mg", brand: "TOYO" },
+            { id: 26, name: "Apple Ice", category: "ejuice", price: 18.99, image: "apple-ice.jpeg", flavor: "Apple Ice", mg: "30ml", brand: "TOYO" },
+            { id: 27, name: "Hami Melon", category: "ejuice", price: 18.99, image: "hami-mellon.jpeg", flavor: "Hami Melon", mg: "30ml", brand: "TOYO" },
+            { id: 28, name: "Purple Grape", category: "ejuice", price: 18.99, image: "purple-grape.jpeg", flavor: "Purple Grape", mg: "30ml", brand: "TOYO" },
+            { id: 29, name: "Watermelon Ice", category: "ejuice", price: 18.99, image: "watermellon-ice.jpeg", flavor: "Watermelon Ice", mg: "30ml", brand: "TOYO" },
+            { id: 30, name: "All Flavors Pack", category: "ejuice", price: 24.99, image: "all-flavours.jpeg", flavor: "Multi-Flavor", mg: "35/50mg", brand: "TOYO" }
+        ];
+
+        let cart = [], currentCategory = "all";
+        const productsGrid = document.getElementById("productsGrid");
+        
+        function renderProducts() {
+            const filtered = currentCategory === "all" ? products : products.filter(p => p.category === currentCategory);
+            if (!filtered.length) { productsGrid.innerHTML = '<p style="text-align:center;">No products found.</p>'; return; }
+            productsGrid.innerHTML = filtered.map(p => `
+                <div class="product-card" data-id="${p.id}" data-product-name="${p.name.toLowerCase()}">
+                    <div class="product-image"><img src="${p.image}" alt="${p.name}" onerror="this.src='https://placehold.co/400x400/1a1a3a/ff6b35?text=${encodeURIComponent(p.name)}'"></div>
+                    <div class="product-info"><h3>${p.name}</h3><div class="product-category">${p.category === "device" ? p.brand + " • " + p.type : p.flavor + " • " + p.mg}</div><div class="price">$${p.price}</div></div>
+                    <button class="add-to-cart-btn" data-id="${p.id}"><i class="fas fa-shopping-cart" style="margin-right: 8px;"></i>Add to Cart</button>
+                </div>
+            `).join("");
+            document.querySelectorAll('.add-to-cart-btn').forEach(btn => btn.addEventListener('click', (e) => { e.stopPropagation(); const id = parseInt(btn.dataset.id); const product = products.find(p => p.id === id); if(product) addToCart(product); }));
+        }
+        
+        function addToCart(product) { cart.push(product); updateCartUI(); showToast(`${product.name} added to cart!`); }
+        
+        function updateCartUI() { 
+            const count = cart.length; 
+            const cartIcon = document.querySelector('.cart-icon'); 
+            let badge = cartIcon.querySelector('.cart-count'); 
+            if(badge) badge.remove(); 
+            if(count > 0) { badge = document.createElement('span'); badge.className = 'cart-count'; badge.textContent = count; cartIcon.appendChild(badge); } 
+            const cartItemsDiv = document.getElementById('cartItems'); 
+            const cartTotalSpan = document.getElementById('cartTotal'); 
+            if(cart.length === 0) { cartItemsDiv.innerHTML = '<p>Your cart is empty</p>'; cartTotalSpan.textContent = '0.00'; } 
+            else { let total = 0; cartItemsDiv.innerHTML = cart.map((item, idx) => { total += item.price; return `<div class="cart-item"><div><strong>${item.name}</strong><br><small>$${item.price.toFixed(2)}</small></div><i class="fas fa-trash" style="color:#ff6b35; cursor:pointer;" onclick="removeFromCart(${idx})"></i></div>`; }).join(''); cartTotalSpan.textContent = total.toFixed(2); } 
+            const mobileSpan = document.getElementById('mobileCartCount'); if(mobileSpan) mobileSpan.innerText = cart.length;
+        }
+        
+        window.removeFromCart = function(idx) { cart.splice(idx,1); updateCartUI(); showToast("Item removed"); };
+        function showToast(msg) { const toast = document.getElementById('toast'); document.getElementById('toastMsg').textContent = msg; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2500); }
+        
+        // Checkout & Email logic
+        const checkoutBtn = document.getElementById('checkoutBtn');
+        async function processOrderWithEmail() {
+            if(cart.length === 0) { showToast("Cart is empty!"); return; }
+            const customerEmail = document.getElementById('checkoutEmail').value.trim();
+            if(!customerEmail || !customerEmail.includes('@')) { showToast("Valid email required"); return; }
+            const orderId = generateRandomOrderId();
+            const total = cart.reduce((sum, item) => sum + item.price, 0).toFixed(2);
+            const orderDate = new Date().toLocaleString('en-US', { dateStyle: 'full', timeStyle: 'short' });
+            const itemsHtml = cart.map(item => `<tr><td style="padding:8px;">${item.name}</td><td style="padding:8px; text-align:right;">$${item.price.toFixed(2)}</td></tr>`).join('');
+            const emailHtml = `<div style="font-family: Arial; max-width:600px;"><div style="background:linear-gradient(135deg,#ff6b35,#f7931e); padding:20px; text-align:center; color:white;"><h2>Vape N Juice</h2><p>Order Confirmation</p></div><div style="background:#1a1a3a; padding:20px; color:#e0e0e0;"><p><strong>ORDER ID:</strong> ${orderId}</p><p><strong>Date:</strong> ${orderDate}</p><hr><h3>Items:</h3><table style="width:100%">${itemsHtml}<tr><td><strong>Total</strong></td><td style="text-align:right;"><strong>$${total}</strong></td></tr></table><p>Thank you!</p></div></div>`;
+            checkoutBtn.classList.add('loading'); checkoutBtn.textContent = "Processing...";
+            try {
+                await emailjs.send(EMAILJS_CONFIG.SERVICE_ID, EMAILJS_CONFIG.TEMPLATE_ID, { to_email: customerEmail, to_name: customerEmail.split('@')[0], from_name: "Vape N Juice", message: `Order ${orderId} placed. Total: $${total}`, order_details: emailHtml, order_id: orderId, total_amount: total, customer_email: customerEmail, order_date: orderDate });
+                cart = []; updateCartUI(); document.getElementById('cartModal').classList.remove('active'); document.getElementById('checkoutEmail').value = ''; showToast(`✅ Order ${orderId} placed! Email sent.`);
+            } catch(err) { console.error(err); showToast("Email failed. Try again."); } finally { checkoutBtn.classList.remove('loading'); checkoutBtn.textContent = "Place Order & Get Email"; }
+        }
+        if(checkoutBtn) checkoutBtn.addEventListener('click', processOrderWithEmail);
+        
+        // Cart Modal Events
+        document.querySelector('.cart-icon').addEventListener('click', () => { updateCartUI(); document.getElementById('cartModal').classList.add('active'); });
+        document.querySelector('.close-cart').addEventListener('click', () => document.getElementById('cartModal').classList.remove('active'));
+        document.getElementById('cartModal').addEventListener('click', (e) => { if(e.target === document.getElementById('cartModal')) document.getElementById('cartModal').classList.remove('active'); });
+        
+        // Mobile menu cart button
+        const mobileCartBtn = document.getElementById('mobileCartBtn');
+        if(mobileCartBtn) mobileCartBtn.addEventListener('click', (e) => { e.preventDefault(); updateCartUI(); document.getElementById('cartModal').classList.add('active'); if(window.innerWidth <= 768) document.getElementById('navMenu').classList.remove('active'); });
+        
+        // Category & Search Logic (simplified for brevity, but full featured)
+        document.querySelectorAll('.category-btn').forEach(btn => { btn.addEventListener('click', () => { document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); currentCategory = btn.dataset.category; renderProducts(); }); });
+        
+        // Search system 
+        const searchIcon = document.getElementById('searchIcon'), searchInput = document.getElementById('searchInput'), searchClear = document.getElementById('searchClear'), searchDropdown = document.getElementById('searchResultsDropdown');
+        function performSearch(query) { if(!query.trim()) { searchDropdown.classList.remove('show'); return; } const matched = products.filter(p => p.name.toLowerCase().includes(query.toLowerCase()) || (p.flavor && p.flavor.toLowerCase().includes(query.toLowerCase())) || (p.brand && p.brand.toLowerCase().includes(query.toLowerCase()))); if(matched.length===0) { searchDropdown.innerHTML = `<div class="no-result-msg"><i class="fas fa-exclamation-triangle"></i> No products for "${escapeHtml(query)}"</div>`; searchDropdown.classList.add('show'); return; } searchDropdown.innerHTML = matched.map(p => `<div class="search-result-item" data-id="${p.id}"><img class="search-result-img" src="${p.image}" onerror="..."><div class="search-result-info"><div class="search-result-name">${p.name}</div><div class="search-result-cat">$${p.price}</div></div></div>`).join(''); searchDropdown.classList.add('show'); document.querySelectorAll('.search-result-item').forEach(el => { el.addEventListener('click', () => { const pid = parseInt(el.dataset.id); const prod = products.find(p=>p.id===pid); if(prod) { if(currentCategory!=='all' && prod.category!==currentCategory) document.querySelector('.category-btn[data-category="all"]').click(); setTimeout(() => { const card = document.querySelector(`.product-card[data-id="${pid}"]`); if(card){ card.scrollIntoView({behavior:'smooth', block:'center'}); card.classList.add('highlight'); setTimeout(()=>card.classList.remove('highlight'),1800); } }, 250); } closeSearch(); }); }); }
+        function closeSearch() { searchInput.classList.remove('active'); searchDropdown.classList.remove('show'); searchInput.value = ''; searchClear.classList.remove('visible'); }
+        function escapeHtml(str) { return str.replace(/[&<>]/g, function(m){ if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m;}); }
+        searchIcon.addEventListener('click', (e) => { e.stopPropagation(); searchInput.classList.add('active'); searchInput.focus(); });
+        searchInput.addEventListener('input', (e) => { const val = e.target.value; if(val.length>0) searchClear.classList.add('visible'); else searchClear.classList.remove('visible'); performSearch(val); });
+        searchClear.addEventListener('click', () => { searchInput.value = ''; searchClear.classList.remove('visible'); searchDropdown.classList.remove('show'); searchInput.classList.remove('active'); });
+        document.addEventListener('click', (e) => { if(!document.querySelector('.search-wrapper').contains(e.target)) { searchInput.classList.remove('active'); searchDropdown.classList.remove('show'); } });
+        
+        // Contact form & mobile menu toggle
+        document.getElementById("contactForm").addEventListener("submit", function(e) { e.preventDefault(); const name = document.getElementById("user_name").value, email = document.getElementById("user_email").value, msg = document.getElementById("user_message").value, statusDiv = document.getElementById("formStatus"); if(!name||!email||!msg) { statusDiv.innerHTML = "❌ All fields required"; statusDiv.style.color="#ff6b35"; return; } const btn = this.querySelector('button'); btn.disabled=true; btn.textContent="Sending..."; emailjs.send(EMAILJS_CONFIG.SERVICE_ID, EMAILJS_CONFIG.TEMPLATE_ID, { to_email:"hello@vapenjuice.com", from_name:name, from_email:email, message:msg, user_name:name, user_email:email }).then(()=>{ statusDiv.innerHTML="✅ Message sent!"; statusDiv.style.color="#4caf50"; this.reset(); showToast("Message sent!"); }).catch(()=>{ statusDiv.innerHTML="❌ Failed."; statusDiv.style.color="#ff6b35"; }).finally(()=>{ btn.disabled=false; btn.textContent="Send Message"; setTimeout(()=>statusDiv.innerHTML="",5000); }); });
+        
+        const hamburger = document.getElementById('hamburger'), navMenu = document.getElementById('navMenu');
+        hamburger.addEventListener('click', () => { navMenu.classList.toggle('active'); });
+        document.querySelectorAll('.nav-menu a, .mobile-cart-link').forEach(link => { link.addEventListener('click', () => { if(window.innerWidth <= 768) navMenu.classList.remove('active'); }); });
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => { anchor.addEventListener('click', function(e) { const target = document.querySelector(this.getAttribute('href')); if(target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); if(window.innerWidth <= 768) navMenu.classList.remove('active'); } }); });
+        
+        renderProducts();
+        updateCartUI();
+    </script>
+</body>
+</html>

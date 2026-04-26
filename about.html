@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Vape N Juice | Premium Vapes & E-Juices</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #e0e0e0;
+            background: #0f0f23;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation - identical to main page */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 15, 35, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 1rem 0;
+            box-shadow: 0 2px 30px rgba(255, 107, 53, 0.2);
+            border-bottom: 1px solid rgba(255, 107, 53, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #ff6b35;
+            text-shadow: 0 0 20px rgba(255, 107, 53, 0.5);
+        }
+
+        .nav-logo i {
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #e0e0e0;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .nav-menu a:hover, .nav-menu a.active {
+            color: #ff6b35;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .nav-icons i {
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .nav-icons i:hover {
+            color: #ff6b35;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: #e0e0e0;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* About Hero Section */
+        .about-hero {
+            min-height: 50vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #1a1a3a 0%, #0f0f23 100%);
+            padding-top: 100px;
+            text-align: center;
+        }
+
+        .about-hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .about-hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .about-hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Our Story Section */
+        .story-section {
+            padding: 80px 0;
+            background: #0f0f23;
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .story-text h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .story-text p {
+            margin-bottom: 1.5rem;
+            color: #c0c0d0;
+        }
+
+        .story-image {
+            background: rgba(255, 107, 53, 0.1);
+            border-radius: 30px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .story-image:hover {
+            transform: scale(1.02);
+            border-color: #ff6b35;
+        }
+
+        .story-image i {
+            font-size: 8rem;
+            color: #ff6b35;
+            margin-bottom: 1rem;
+        }
+
+        /* Mission & Vision Cards */
+        .mission-vision {
+            padding: 60px 0;
+            background: linear-gradient(135deg, #1a1a3a 0%, #0f0f23 100%);
+        }
+
+        .mv-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .mv-card {
+            background: rgba(26, 26, 58, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 25px;
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .mv-card:hover {
+            transform: translateY(-10px);
+            border-color: #ff6b35;
+            box-shadow: 0 20px 40px rgba(255, 107, 53, 0.2);
+        }
+
+        .mv-card i {
+            font-size: 3rem;
+            color: #ff6b35;
+            margin-bottom: 1.5rem;
+        }
+
+        .mv-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .mv-card p {
+            color: #c0c0d0;
+        }
+
+        /* Values Section */
+        .values-section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .value-card {
+            background: rgba(26, 26, 58, 0.4);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 107, 53, 0.1);
+        }
+
+        .value-card:hover {
+            background: rgba(255, 107, 53, 0.1);
+            transform: scale(1.05);
+        }
+
+        .value-card i {
+            font-size: 2.5rem;
+            color: #ff6b35;
+            margin-bottom: 1rem;
+        }
+
+        .value-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .value-card p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Team Section */
+        .team-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #1a1a3a 0%, #0f0f23 100%);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .team-card {
+            background: rgba(26, 26, 58, 0.7);
+            border-radius: 20px;
+            overflow: hidden;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 107, 53, 0.2);
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+            border-color: #ff6b35;
+        }
+
+        .team-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            margin: 2rem auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .team-img i {
+            font-size: 4rem;
+            color: #0f0f23;
+        }
+
+        .team-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .team-card .role {
+            color: #ff6b35;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .team-card p {
+            padding: 0 1.5rem 1.5rem;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 80px 0;
+            text-align: center;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a3a 100%);
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            color: white;
+            box-shadow: 0 5px 20px rgba(255, 107, 53, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #e0e0e0;
+            border: 2px solid rgba(255, 107, 53, 0.5);
+        }
+
+        .btn-secondary:hover {
+            border-color: #ff6b35;
+            color: #ff6b35;
+        }
+
+        /* Footer */
+        .footer {
+            background: #0a0a1a;
+            padding: 40px 0 20px;
+            border-top: 1px solid rgba(255, 107, 53, 0.2);
+            text-align: center;
+        }
+
+        .footer p {
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #1e2a3a, #0f1722);
+            border-left: 4px solid #ff6b35;
+            padding: 12px 20px;
+            border-radius: 8px;
+            color: white;
+            z-index: 3000;
+            transform: translateX(400px);
+            transition: transform 0.3s;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            .hamburger {
+                display: flex;
+            }
+            .story-grid, .mv-grid {
+                grid-template-columns: 1fr;
+            }
+            .about-hero h1 {
+                font-size: 2rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-smoking"></i>
+                <a href="index.html" style="text-decoration: none; color: inherit;"><span>Vape N Juice</span></a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-icons">
+                <i class="fas fa-search" id="searchIcon"></i>
+                <i class="fas fa-shopping-cart cart-icon" id="cartIcon"></i>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- About Hero -->
+    <section class="about-hero">
+        <div class="container">
+            <div class="about-hero-content">
+                <h1>Our Story</h1>
+                <p>Crafting premium experiences since day one — your trusted destination for authentic vapes and e-juices.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section class="story-section">
+        <div class="container">
+            <div class="story-grid">
+                <div class="story-text">
+                    <h2>From Passion to Revolution</h2>
+                    <p>Founded in 2020, Vape N Juice started as a small passion project by vaping enthusiasts who believed that quality shouldn't be a compromise. What began as a local vape shop quickly grew into a nationwide trusted brand, thanks to our unwavering commitment to authenticity, customer care, and innovation.</p>
+                    <p>We hand-pick every product from top-tier manufacturers like Uwell, Vaporesso, Oxva, and Voopoo, ensuring that our customers receive only the safest, most reliable devices and the most flavorful e-liquids on the market.</p>
+                    <p>Today, we're proud to serve thousands of happy vapers, offering free shipping, expert guidance, and a community-first approach. Our mission is simple: elevate your vaping journey with premium products and exceptional service.</p>
+                </div>
+                <div class="story-image">
+                    <i class="fas fa-chart-line"></i>
+                    <i class="fas fa-smoking" style="font-size: 4rem; margin: 0 1rem;"></i>
+                    <i class="fas fa-heart" style="color: #ff6b35;"></i>
+                    <p style="margin-top: 1.5rem;"><strong>4+ Years of Excellence</strong><br>10,000+ Happy Customers</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Vision -->
+    <section class="mission-vision">
+        <div class="container">
+            <div class="mv-grid">
+                <div class="mv-card">
+                    <i class="fas fa-bullseye"></i>
+                    <h3>Our Mission</h3>
+                    <p>To provide adult vapers with the highest quality, authentic vaping products while promoting responsible use and delivering unparalleled customer support. We strive to be the most trusted name in the industry.</p>
+                </div>
+                <div class="mv-card">
+                    <i class="fas fa-eye"></i>
+                    <h3>Our Vision</h3>
+                    <p>To create a global community where vapers have access to cutting-edge technology, premium flavors, and a safe, informed environment. We envision a future where vaping alternatives are accessible to all who choose them.</p>
+                </div>
+                <div class="mv-card">
+                    <i class="fas fa-hand-holding-heart"></i>
+                    <h3>Our Promise</h3>
+                    <p>100% authentic products, 30-day money-back guarantee, 24/7 expert support, and fast free shipping. Every order is handled with care and packed with passion.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Values -->
+    <section class="values-section">
+        <div class="container">
+            <h2 class="section-title">Our Core Values</h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h4>Authenticity First</h4>
+                    <p>We source directly from manufacturers, guaranteeing genuine products with no counterfeits.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <h4>Innovation Driven</h4>
+                    <p>We constantly update our inventory with the latest devices and trendiest flavors.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fas fa-users"></i>
+                    <h4>Community Focused</h4>
+                    <p>We listen to our customers and build a supportive, informative vaping community.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fas fa-leaf"></i>
+                    <h4>Responsible Vaping</h4>
+                    <p>We advocate for legal age verification and safe vaping practices.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fas fa-gem"></i>
+                    <h4>Premium Quality</h4>
+                    <p>Every product meets strict quality control standards before reaching your hands.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fas fa-headset"></i>
+                    <h4>Customer Obsession</h4>
+                    <p>Your satisfaction is our top priority — we're here 24/7 to help.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Meet The Team -->
+    <section class="team-section">
+        <div class="container">
+            <h2 class="section-title">Meet The Minds Behind Vape N Juice</h2>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-img"><i class="fas fa-user-tie"></i></div>
+                    <h3>Marcus Chen</h3>
+                    <div class="role">Founder & CEO</div>
+                    <p>Former vaping industry expert with 10+ years of experience. Marcus started Vape N Juice to bring transparency and quality to the market.</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-img"><i class="fas fa-chalkboard-user"></i></div>
+                    <h3>Sarah Jenkins</h3>
+                    <div class="role">Head of Product Curation</div>
+                    <p>Sarah personally tests every device and e-liquid to ensure only the best make it to our shelves. Flavor enthusiast and tech geek.</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-img"><i class="fas fa-headset"></i></div>
+                    <h3>David Okafor</h3>
+                    <div class="role">Customer Experience Lead</div>
+                    <p>David and his team are the voice of Vape N Juice, ensuring every customer feels heard, valued, and supported 24/7.</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-img"><i class="fas fa-truck"></i></div>
+                    <h3>Elena Vasquez</h3>
+                    <div class="role">Logistics & Operations</div>
+                    <p>Elena ensures your orders ship fast and arrive safely. She's the engine behind our free shipping promise.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Elevate Your Vaping Experience?</h2>
+            <p>Join thousands of satisfied vapers who trust Vape N Juice for premium products and exceptional service.</p>
+            <a href="index.html#products" class="btn btn-primary" style="margin-right: 1rem;">Shop Now</a>
+            <a href="contact.html" class="btn btn-secondary">Contact Us</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="nav-logo" style="justify-content: center; margin-bottom: 1rem;">
+                <i class="fas fa-smoking"></i>
+                <span>Vape N Juice</span>
+            </div>
+            <p>© 2025 Vape N Juice. All rights reserved. | Premium Vapes & E-Juices | For adult use only.</p>
+            <p style="margin-top: 0.5rem;"><i class="fas fa-check-circle" style="color: #ff6b35;"></i> Authentic Guaranteed | <i class="fas fa-shipping-fast"></i> Free Shipping on Orders $50+</p>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast"><i class="fas fa-check-circle"></i> <span id="toastMsg"></span></div>
+
+    <script>
+        // Toast notification function
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2500);
+        }
+
+        // Search icon handler
+        document.getElementById('searchIcon')?.addEventListener('click', () => {
+            showToast("🔍 Search feature coming soon! Explore our products from the home page.");
+        });
+
+        // Cart icon handler - redirect to home page products section
+        document.getElementById('cartIcon')?.addEventListener('click', () => {
+            showToast("🛒 Go to Home page to add items to your cart!");
+            setTimeout(() => {
+                window.location.href = "index.html#products";
+            }, 1200);
+        });
+
+        // Mobile Menu Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        if (hamburger && navMenu) {
+            hamburger.addEventListener('click', () => {
+                if (navMenu.style.display === 'flex') {
+                    navMenu.style.display = 'none';
+                } else {
+                    navMenu.style.display = 'flex';
+                    navMenu.style.flexDirection = 'column';
+                    navMenu.style.position = 'absolute';
+                    navMenu.style.top = '70px';
+                    navMenu.style.left = '0';
+                    navMenu.style.right = '0';
+                    navMenu.style.background = 'rgba(15, 15, 35, 0.95)';
+                    navMenu.style.backdropFilter = 'blur(20px)';
+                    navMenu.style.padding = '20px';
+                    navMenu.style.gap = '1rem';
+                    navMenu.style.textAlign = 'center';
+                    navMenu.style.zIndex = '999';
+                }
+            });
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth' });
+                    if (window.innerWidth <= 768 && navMenu) navMenu.style.display = 'none';
+                }
+            });
+        });
+
+        // Navigation active state handling (for index.html navigation compatibility)
+        // Also handle external link clicks to index/home pages properly
+        const homeLink = document.querySelector('.nav-menu a[href="index.html"]');
+        const aboutLink = document.querySelector('.nav-menu a[href="about.html"]');
+        const contactLink = document.querySelector('.nav-menu a[href="contact.html"]');
+        
+        // Highlight current page in nav
+        if (window.location.pathname.includes('about.html') || window.location.pathname.endsWith('about')) {
+            if (aboutLink) aboutLink.classList.add('active');
+        } else if (window.location.pathname.includes('contact.html')) {
+            if (contactLink) contactLink.classList.add('active');
+        } else if (window.location.pathname.includes('index.html') || window.location.pathname === '/' || window.location.pathname === '') {
+            if (homeLink) homeLink.classList.add('active');
+        }
+
+        // Animation on scroll - simple fade effect using Intersection Observer
+        const fadeElements = document.querySelectorAll('.mv-card, .value-card, .team-card, .story-image, .story-text');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        fadeElements.forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+        
+        // Also add a small hover effect to product-like cards for consistency
+        console.log("About page loaded — fully styled with Vape N Juice theme");
+    </script>
+</body>
+</html>
